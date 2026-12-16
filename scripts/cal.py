@@ -85,7 +85,10 @@ else:
             # keep a blank between older films and that week's new-release group when there's room
             newish=lambda c:bool(c) and (c in planned or films.get(base(c),{}).get('new'))
             pref=[i for i in free if not (i%7<6 and newish(cells[i+1]))] or free
-            t=cell_of(d); before=[i for i in pref if i<=t]; i=before[-1] if before else pref[0]
+            # older films pack left to right after the week's other older films (Chris 2026-12-16)
+            olds=[j for j in rowc if cells[j] and not newish(cells[j])]
+            after=[i for i in pref if not olds or i>max(olds)]
+            i=(after or pref)[0]
         else:
             fr=[i for i in range(35) if not cells[i]]
             if not fr: tray.append(k); continue
