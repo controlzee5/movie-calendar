@@ -21,6 +21,8 @@ os.makedirs(site+'/cal',exist_ok=True); os.makedirs(site+'/posters',exist_ok=Tru
 mn=calendar.month_name[M]; bg=f'cal/{month}.jpg'
 if not os.path.exists(f'{site}/{bg}'):
     open(f'{site}/{bg}','wb').write(get(f'https://blankcalendarpages.com/printable_calendar/vertical1/{mn}-{Y}-calendar-vertical1.jpg'))
+    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from template6 import build
+    build(f'{site}/{bg}',f'{site}/{bg}')  # 6-row month -> Chris's 5-row template
 import numpy as np
 a=np.array(Image.open(f'{site}/{bg}').convert('L'))<160
 cols=a[300:1500].mean(0); rows=a[:,30:150].mean(1)
