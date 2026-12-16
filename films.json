@@ -148,5 +148,11 @@
   "year": "2026",
   "poster": "posters/jumanji-open-world.jpg",
   "new": false
+ },
+ "chef": {
+  "title": "Chef",
+  "year": "2014",
+  "poster": "posters/chef.jpg",
+  "new": false
  }
 }

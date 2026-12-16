@@ -1,5 +1,27 @@
 {
+ "month": "2026-12",
  "bg": "cal/2026-12.jpg",
+ "xs": [
+  11,
+  178,
+  345,
+  513,
+  681,
+  849,
+  1017,
+  1184
+ ],
+ "ys": [
+  231,
+  500,
+  769,
+  1038,
+  1307,
+  1575
+ ],
+ "rows": 5,
+ "offset": 2,
+ "days": 31,
  "cells": [
   "anatomy-of-a-murder",
   "not-another-teen-movie",
@@ -17,7 +39,7 @@
   "ink-2026",
   "while-you-were-sleeping",
   null,
-  null,
+  "chef",
   null,
   "ray-gunn",
   "avengers-doomsday",
@@ -37,9 +59,15 @@
   "josephine-2026",
   "the-debut-2026"
  ],
- "days": 31,
- "month": "2026-12",
- "offset": 2,
+ "tray": [],
+ "removed": [
+  "focker-in-law",
+  "the-further-mis-adventures-of-cliff-booth",
+  "paper-tiger-2026",
+  "its-a-wonderful-life",
+  "interstellar",
+  "elsinore"
+ ],
  "planned": [
   "the-debut-2026",
   "ray-gunn",
@@ -52,16 +80,6 @@
   "elsinore",
   "josephine-2026"
  ],
- "removed": [
-  "focker-in-law",
-  "the-further-mis-adventures-of-cliff-booth",
-  "paper-tiger-2026",
-  "its-a-wonderful-life",
-  "interstellar",
-  "elsinore"
- ],
- "rows": 5,
- "tray": [],
  "watched": {
   "anatomy-of-a-murder": "2026-12-02",
   "behemoth-2026": "2026-12-09",
@@ -76,24 +94,7 @@
   "the-further-mis-adventures-of-cliff-booth": "2026-12-02",
   "the-history-of-concrete": "2026-12-10",
   "union-county-2026": "2026-12-12",
-  "while-you-were-sleeping": "2026-12-12"
- },
- "xs": [
-  11,
-  178,
-  345,
-  513,
-  681,
-  849,
-  1017,
-  1184
- ],
- "ys": [
-  231,
-  500,
-  769,
-  1038,
-  1307,
-  1575
- ]
+  "while-you-were-sleeping": "2026-12-12",
+  "chef": "2026-12-16"
+ }
 }
