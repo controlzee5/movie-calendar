@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Movie Calendar"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Movie calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#151515;--ink:#f2f0ea;--mute:#a7a39a;--line:#2c2c2a;--acc:#ff8000;--grn:#00e054}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:16px;display:grid;gap:20px;grid-template-columns:minmax(0,640px) minmax(0,1fr);align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);gap:12px}}
+#sel{margin-bottom:12px;height:112px;overflow:hidden}
+.acts{display:flex;gap:6px;align-items:center;height:44px}.acts p{margin:0;flex:1;color:var(--mute)}.acts button{flex:1;padding:0 6px;font-size:15px}.acts button[data-a=clear]{flex:0 0 44px}
+h1{font-size:34px;line-height:1.05;margin:0 0 4px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:#262624;border:1px solid #3a3a37;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);border-color:var(--acc);color:#111;font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+.bar{display:flex;gap:8px;margin:12px 0 14px}.bar>*{flex:none}#keyb{padding:0 12px}
+#stage{position:relative;width:100%;aspect-ratio:1197/1591;background:#fff;border-radius:4px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+#stage>img{position:absolute;inset:0;width:100%;height:100%}
+.cell{position:absolute;padding:0;border:0;border-radius:0;background:transparent;min-height:0;cursor:pointer}
+.cell img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cell.sel{outline:4px solid var(--acc);outline-offset:-2px;z-index:2}
+.cell.tgt{background:rgba(255,128,0,.25)}
+.cell.over{outline:4px dashed var(--grn);outline-offset:-2px}
+.cell.ghosted img{opacity:.35}
+.cell.plan img{opacity:.35}
+#ghost{position:fixed;pointer-events:none;z-index:50;width:90px;aspect-ratio:2/3;box-shadow:0 10px 30px #000a;border-radius:4px;display:none;object-fit:cover}
+aside{display:grid;gap:18px}
+section h2{font-size:19px;margin:0 0 8px}
+.panel{background:#1d1d1c;border:1px solid var(--line);border-radius:10px;padding:14px}
+.tray{display:flex;flex-wrap:wrap;gap:8px}
+.tray button{padding:0;width:64px;aspect-ratio:2/3;min-height:0;overflow:hidden;border-radius:4px;border:2px solid transparent;background:#000}
+.tray button img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.tray button.sel{border-color:var(--acc)}
+.empty{color:var(--mute);font-size:15px;margin:0}
+dialog{background:#1d1d1c;color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(560px,94vw);max-height:86vh;padding:16px}
+dialog::backdrop{background:#000a}
+#plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin-top:12px;max-height:56vh;overflow:auto}
+#plist button{padding:0;min-height:0;background:none;border:0;text-align:left;font-size:13px;line-height:1.25}
+#plist img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;display:block;margin-bottom:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row input{flex:1 1 180px}
+#out img{width:100%;border-radius:4px}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+#status{font-size:14px;color:var(--mute);min-height:1.5em}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main>
+<div>
+  <h1>Movie Calendar</h1>
+  <div class="bar">
+    <select id="month" aria-label="Month"></select>
+    <button id="undo" disabled>Undo</button>
+    <button id="dl" class="pri">Download</button><button id="keyb" aria-label="Settings">⚙︎</button>
+  </div>
+  <section class="panel" id="sel"><h2>Selected</h2><p>Nothing selected. Tap a poster or an empty day.</p></section>
+  <div id="stage"><img id="bg" alt=""></div>
+  <p id="status"></p>
+</div>
+<aside>
+  <section class="panel" id="trayp"><h2>Off the calendar</h2><div class="tray" id="tray"></div>
+    <p class="note">Removed posters wait here. Tap one, then tap a day to put it back.</p></section>
+  <section class="panel" id="reqp"><h2>Add a film that isn't here</h2>
+    <form id="reqf" class="row"><input id="req" placeholder="Film title, or a Letterboxd link" aria-label="Film to add"><button>Request</button></form>
+    <p class="note">Its Letterboxd poster gets added at the next daily run (7am).</p>
+    <div id="reqs" class="note"></div></section>
+</aside>
+</main>
+<img id="ghost" alt="">
+<dialog id="keyd"><h2 style="margin:0 0 8px">Saving key</h2><p class="note" style="margin:0 0 10px">Paste your GitHub key so your edits save. It stays on this device only.</p><form id="keyf" class="row"><input id="key" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="GitHub key"><button class="pri">Save</button></form><div class="row" style="margin-top:10px"><button id="kclose">Close</button></div></dialog>
+<dialog id="pick"><div class="row"><input id="q" placeholder="Search films" aria-label="Search films"><button id="pclose">Close</button></div><div id="plist"></div></dialog>
+<dialog id="out"><p style="margin:0 0 10px">Long-press or right-click the image to save it.</p><img id="outimg" alt="Finished calendar"><div class="row" style="margin-top:10px"><button id="oclose">Close</button></div></dialog>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HOST=location.hostname.split('.')[0],REPO=location.pathname.split('/')[1]||'movie-calendar',API=`https://api.github.com/repos/${HOST}/${REPO}/contents/`;
+let KEY='';try{KEY=localStorage.getItem('mc-key')||''}catch(_){}
+const shas={};
+const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(t.replace(/\n/g,''))));
+async function ghGet(path){const r=await fetch(API+path+'?t='+Date.now(),{headers:{Accept:'application/vnd.github+json',...(KEY?{Authorization:'Bearer '+KEY}:{})},cache:'no-store'});
+  if(r.status===404)return null;if(!r.ok)throw new Error('GitHub '+r.status);const j=await r.json();shas[path]=j.sha;return JSON.parse(b64d(j.content))}
+async function ghPut(path,obj,msg){if(!KEY)throw new Error('add your saving key (⚙︎) to save');
+  const body={message:msg,content:b64e(JSON.stringify(obj,null,1)+'\n')};if(shas[path])body.sha=shas[path];
+  const r=await fetch(API+path,{method:'PUT',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+KEY},body:JSON.stringify(body)});
+  if(r.status===409||r.status===422){throw new Error('the calendar changed elsewhere; reload and redo the last edit')}
+  if(!r.ok)throw new Error('GitHub '+r.status);const j=await r.json();shas[path]=j.content.sha}
+let db=true,films={},doc=null,mkey=null,sel=null,hist=[];
+const base=k=>k.split('~')[0];
+const film=k=>films[base(k)]||{title:k,poster:''};
+const st=m=>$('#status').textContent=m;
+const isPlan=k=>(doc.planned||[]).includes(k);
+
+function rect(i){const r=Math.floor(i/7),c=i%7,X=doc.xs,Y=doc.ys,W=1197,H=1591;
+  const x0=X[c]+1,x1=X[c+1]-1,y0=Y[r]+26,y1=Y[r+1]-1;
+  return {l:x0/W*100,t:y0/H*100,w:(x1-x0)/W*100,h:(y1-y0)/H*100,x0,y0,x1,y1}}
+function dateOf(i){const d=i-doc.offset+1;return d>=1&&d<=doc.days?d:null}
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function cellName(i){const d=dateOf(i),[y,m]=doc.month.split('-').map(Number);return d?`${MN[m-1]} ${d}`:`the blank box in week ${Math.floor(i/7)+1}`}
+
+function render(){
+  const s=$('#stage');s.querySelectorAll('.cell').forEach(e=>e.remove());
+  $('#bg').src=doc.bg;
+  const n=Math.min(doc.rows,5)*7;
+  for(let i=0;i<n;i++){const r=rect(i),k=doc.cells[i];const b=document.createElement('button');
+    b.className='cell'+(sel&&sel.from==='cell'&&sel.i===i?' sel':'')+(sel&&!k?' tgt':'');b.dataset.i=i;
+    b.style.cssText=`left:${r.l}%;top:${r.t}%;width:${r.w}%;height:${r.h}%`;
+    b.setAttribute('aria-label',k?`${film(k).title} on ${cellName(i)}`:`Empty: ${cellName(i)}`);
+    if(k&&isPlan(k))b.classList.add('plan');
+    if(k){const im=document.createElement('img');im.src=film(k).poster;im.alt='';b.append(im)}
+    s.append(b)}
+  const t=$('#tray');const list=[...(doc.tray||[]),...(doc.removed||[])];
+  t.innerHTML=list.length?list.map(k=>`<button data-k="${esc(k)}" class="${sel&&sel.from==='tray'&&sel.k===k?'sel':''}" title="${esc(film(k).title)}" aria-label="${esc(film(k).title)}"><img src="${esc(film(k).poster)}" alt=""></button>`).join(''):'<p class="empty">Everything is on the calendar.</p>';
+  renderSel();$('#undo').disabled=!hist.length}
+
+function renderSel(){const p=$('#sel');let h='<h2>Selected</h2><div class="acts">';
+  if(!sel)h+='<p>Tap a poster or an empty day.</p>';
+  else if(sel.from==='tray')h+='<p>Tap a day to place it.</p><button data-a="clear" aria-label="Cancel">✕</button>';
+  else{const k=doc.cells[sel.i];
+    if(k)h+=`<button data-a="plan">${isPlan(k)?'Watched':'Planned'}</button><button data-a="replace">Replace</button><button data-a="remove">Remove</button><button data-a="clear" aria-label="Cancel">✕</button>`;
+    else h+='<button data-a="add">Add a film</button><button data-a="clear" aria-label="Cancel">✕</button>'}
+  p.innerHTML=h+'</div>'}
+
+function snapshot(){hist.push(JSON.stringify({cells:doc.cells,tray:doc.tray,removed:doc.removed,planned:doc.planned||[]}));if(hist.length>50)hist.shift()}
+let saving=Promise.resolve();
+let tmr=null;
+function save(){render();st(KEY?'Saving…':'Not saved: add your saving key (⚙︎).');if(!KEY)return;clearTimeout(tmr);
+  tmr=setTimeout(()=>{const d=JSON.parse(JSON.stringify(doc)),m=mkey;
+    saving=saving.then(()=>ghPut('months/'+m+'.json',d,'Edit '+m)).then(()=>st('Saved.'),e=>st('Could not save: '+(e.message||e)))},1200)}
+function pull(k){doc.tray=(doc.tray||[]).filter(x=>x!==k);doc.removed=(doc.removed||[]).filter(x=>x!==k)}
+function moveTo(i){ // apply current selection to cell i
+  if(!sel)return;snapshot();
+  if(sel.from==='cell'){const a=doc.cells[sel.i];doc.cells[sel.i]=doc.cells[i];doc.cells[i]=a}
+  else{const old=doc.cells[i];pull(sel.k);doc.cells[i]=sel.k;if(old)(doc.removed=doc.removed||[]).push(old)}
+  sel=null;save()}
+
+function tapCell(i){
+  if(sel&&!(sel.from==='cell'&&sel.i===i)&&(sel.from==='tray'||doc.cells[sel.i])){moveTo(i);return}
+  sel=sel&&sel.from==='cell'&&sel.i===i?null:{from:'cell',i};render()}
+
+// pointer drag (mouse + touch)
+let drag=null;
+$('#stage').addEventListener('pointerdown',e=>{const b=e.target.closest('.cell');if(!b||e.button>0)return;
+  const i=+b.dataset.i;drag={i,x:e.clientX,y:e.clientY,on:false,id:e.pointerId,b};});
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
+  if(!drag.on){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8||!doc.cells[drag.i])return;
+    drag.on=true;const g=$('#ghost');g.src=film(doc.cells[drag.i]).poster;g.style.display='block';drag.b.classList.add('ghosted');try{drag.b.setPointerCapture(e.pointerId)}catch(_){}}
+  e.preventDefault();const g=$('#ghost');g.style.left=(e.clientX-45)+'px';g.style.top=(e.clientY-67)+'px';
+  document.querySelectorAll('.cell.over').forEach(c=>c.classList.remove('over'));
+  const t=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList?.contains('cell'));if(t&&t!==drag.b)t.classList.add('over')},{passive:false});
+addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;
+  $('#ghost').style.display='none';document.querySelectorAll('.cell.over,.cell.ghosted').forEach(c=>c.classList.remove('over','ghosted'));
+  if(!d.on){tapCell(d.i);return}
+  const t=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList?.contains('cell'));
+  if(t&&+t.dataset.i!==d.i){sel={from:'cell',i:d.i};moveTo(+t.dataset.i)}});
+addEventListener('pointercancel',()=>{if(drag){drag.b.classList.remove('ghosted');drag=null;$('#ghost').style.display='none'}});
+$('#stage').addEventListener('keydown',e=>{const b=e.target.closest('.cell');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tapCell(+b.dataset.i)}});
+$('#stage').addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('.cell');if(b)tapCell(+b.dataset.i)}});
+
+$('#tray').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
+  if(sel&&sel.from==='cell'&&doc.cells[sel.i]==null){const i=sel.i;sel={from:'tray',k};moveTo(i);return}
+  sel=sel&&sel.from==='tray'&&sel.k===k?null:{from:'tray',k};render()});
+$('#sel').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;
+  if(a==='clear'){sel=null;render()}
+  if(a==='plan'){snapshot();const k=doc.cells[sel.i];doc.planned=isPlan(k)?doc.planned.filter(x=>x!==k):[...(doc.planned||[]),k];save()}
+  if(a==='remove'){snapshot();const k=doc.cells[sel.i];doc.cells[sel.i]=null;(doc.removed=doc.removed||[]).push(k);sel=null;save()}
+  if(a==='replace'||a==='add'){pickFor=sel.i;openPick()}});
+$('#undo').onclick=()=>{const h=hist.pop();if(!h)return;Object.assign(doc,JSON.parse(h));sel=null;save()};
+
+// picker
+let pickFor=null;
+function openPick(){$('#q').value='';listPick();$('#pick').showModal();$('#q').focus()}
+function listPick(){const q=$('#q').value.toLowerCase();const on=new Set(doc.cells.filter(Boolean).map(base));
+  const ks=Object.keys(films).filter(k=>films[k].title.toLowerCase().includes(q)).sort((a,b)=>on.has(a)-on.has(b)||films[a].title.localeCompare(films[b].title));
+  $('#plist').innerHTML=ks.map(k=>`<button data-k="${esc(k)}"><img src="${esc(films[k].poster)}" alt="">${esc(films[k].title)}${on.has(k)?' <span style="color:var(--mute)">(on calendar)</span>':''}</button>`).join('')||'<p class="empty">No match. Use the request box to add a new film.</p>'}
+$('#q').oninput=listPick;$('#pclose').onclick=()=>$('#pick').close();
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;$('#pick').close();
+  sel={from:'tray',k:b.dataset.k};moveTo(pickFor)});
+
+// download
+$('#dl').onclick=async()=>{st('Rendering…');try{
+  const cv=document.createElement('canvas');cv.width=1197;cv.height=1591;const g=cv.getContext('2d');
+  const load=src=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=src});
+  g.drawImage(await load(doc.bg),0,0);
+  const n=Math.min(doc.rows,5)*7;
+  for(let i=0;i<n;i++){const k=doc.cells[i];if(!k)continue;const r=rect(i),im=await load(film(k).poster);
+    const w=r.x1-r.x0,h=r.y1-r.y0,sc=Math.max(w/im.width,h/im.height),sw=w/sc,sh=h/sc;
+    g.globalAlpha=isPlan(k)?.35:1;g.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,r.x0,r.y0,w,h)}
+  if(doc.rows>5){/* 6-row month: crop handled per Chris's rule (bottom week dropped) */}
+  const blob=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.92));
+  const [y,m]=doc.month.split('-');const name=`${MN[+m-1]}-${y}-movie-calendar.jpg`;
+  const file=new File([blob],name,{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});st('');return}catch(e){if(e.name==='AbortError'){st('');return}}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();st('Downloaded '+name);return;
+  $('#outimg').src=URL.createObjectURL(blob);$('#out').showModal();st('')}catch(e){st('Could not render: '+(e.message||e))}};
+$('#oclose').onclick=()=>$('#out').close();
+
+// requests
+$('#reqf').addEventListener('submit',async e=>{e.preventDefault();const v=$('#req').value.trim();if(!v)return;
+  const target=sel&&sel.from==='cell'?cellName(sel.i):null;
+  try{const list=(await ghGet('requests.json'))||[];list.push({text:v,month:mkey,cell:sel&&sel.from==='cell'?sel.i:null,where:target,at:new Date().toISOString(),done:false});
+  await ghPut('requests.json',list,'Request '+v);$('#req').value='';st('Request saved. It gets added at the next daily run.');loadReqs()}catch(e){st('Could not save request: '+(e.message||e))}});
+async function loadReqs(){try{const open=((await ghGet('requests.json'))||[]).filter(r=>!r.done);
+  $('#reqs').textContent=open.length?'Waiting: '+open.map(r=>r.text+(r.where?` (for ${r.where})`:'')).join(', '):''}catch(_){}}
+
+// load
+async function loadMonth(k){mkey=k;sel=null;hist=[];st('');
+  let d=null;try{d=await ghGet('months/'+k+'.json')}catch(_){}
+  if(!d){try{d=await (await fetch('months/'+k+'.json',{cache:'no-store'})).json()}catch(_){}}
+  if(!d){st('No data for this month yet.');return}
+  doc=d;doc.cells=doc.cells||[];render()}
+async function boot(){
+  try{films=await ghGet('films.json')}catch(_){}if(!films)films=await (await fetch('films.json',{cache:'no-store'})).json();
+  let months=[];try{months=await ghGet('months.json')}catch(_){}if(!months?.length)try{months=await (await fetch('months.json',{cache:'no-store'})).json()}catch(_){}
+  $('#month').innerHTML=months.map(m=>{const [y,mm]=m.split('-');return `<option value="${esc(m)}">${MN[+mm-1].slice(0,3)} ${esc(y)}</option>`}).join('');
+  $('#month').value=months[months.length-1];
+  $('#month').onchange=()=>loadMonth($('#month').value);
+  await loadMonth($('#month').value);loadReqs();if(!KEY)st('View only: tap ⚙︎ to add your saving key.')}
+$('#keyb').onclick=()=>{$('#key').value=KEY;$('#keyd').showModal()};$('#kclose').onclick=()=>$('#keyd').close();
+$('#keyf').addEventListener('submit',e=>{e.preventDefault();KEY=$('#key').value.trim();try{localStorage.setItem('mc-key',KEY)}catch(_){}$('#keyd').close();st(KEY?'Key saved.':'Key removed.')});
+boot();
+}
+</script>
+</body></html>

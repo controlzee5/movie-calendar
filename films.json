@@ -1,0 +1,152 @@
+{
+ "its-a-wonderful-life": {
+  "title": "It's a Wonderful Life",
+  "year": "1946",
+  "poster": "posters/its-a-wonderful-life.jpg",
+  "new": false
+ },
+ "paper-tiger-2026": {
+  "title": "Paper Tiger",
+  "year": "2026",
+  "poster": "posters/paper-tiger-2026.jpg",
+  "new": true
+ },
+ "not-another-teen-movie": {
+  "title": "Not Another Teen Movie",
+  "year": "2001",
+  "poster": "posters/not-another-teen-movie.jpg",
+  "new": false
+ },
+ "the-further-mis-adventures-of-cliff-booth": {
+  "title": "The Further Mis-Adventures of Cliff Booth",
+  "year": "2026",
+  "poster": "posters/the-further-mis-adventures-of-cliff-booth.jpg",
+  "new": true
+ },
+ "surfs-up": {
+  "title": "Surf's Up",
+  "year": "2007",
+  "poster": "posters/surfs-up.jpg",
+  "new": false
+ },
+ "anatomy-of-a-murder": {
+  "title": "Anatomy of a Murder",
+  "year": "1959",
+  "poster": "posters/anatomy-of-a-murder.jpg",
+  "new": false
+ },
+ "focker-in-law": {
+  "title": "Focker In-Law",
+  "year": "2026",
+  "poster": "posters/focker-in-law.jpg",
+  "new": true
+ },
+ "jingle-all-the-way": {
+  "title": "Jingle All the Way",
+  "year": "1996",
+  "poster": "posters/jingle-all-the-way.jpg",
+  "new": false
+ },
+ "behemoth-2026": {
+  "title": "Behemoth!",
+  "year": "2026",
+  "poster": "posters/behemoth-2026.jpg",
+  "new": true
+ },
+ "the-history-of-concrete": {
+  "title": "The History of Concrete",
+  "year": "2026",
+  "poster": "posters/the-history-of-concrete.jpg",
+  "new": true
+ },
+ "omaha": {
+  "title": "Omaha",
+  "year": "2025",
+  "poster": "posters/omaha.jpg",
+  "new": false
+ },
+ "union-county-2026": {
+  "title": "Union County",
+  "year": "2026",
+  "poster": "posters/union-county-2026.jpg",
+  "new": true
+ },
+ "while-you-were-sleeping": {
+  "title": "While You Were Sleeping",
+  "year": "1995",
+  "poster": "posters/while-you-were-sleeping.jpg",
+  "new": false
+ },
+ "interstellar": {
+  "title": "Interstellar",
+  "year": "2014",
+  "poster": "posters/interstellar.jpg",
+  "new": false
+ },
+ "elsinore": {
+  "title": "Elsinore",
+  "year": "2026",
+  "poster": "posters/elsinore.jpg",
+  "new": false
+ },
+ "ray-gunn": {
+  "title": "Ray Gunn",
+  "year": "2026",
+  "poster": "posters/ray-gunn.jpg",
+  "new": false
+ },
+ "avengers-doomsday": {
+  "title": "Avengers: Doomsday",
+  "year": "2026",
+  "poster": "posters/avengers-doomsday.jpg",
+  "new": false
+ },
+ "dune-part-three": {
+  "title": "Dune: Part Three",
+  "year": "2026",
+  "poster": "posters/dune-part-three.jpg",
+  "new": false
+ },
+ "mr-irrelevant": {
+  "title": "Mr. Irrelevant",
+  "year": "2026",
+  "poster": "posters/mr-irrelevant.jpg",
+  "new": false
+ },
+ "werwulf": {
+  "title": "Werwulf",
+  "year": "2026",
+  "poster": "posters/werwulf.jpg",
+  "new": false
+ },
+ "josephine-2026": {
+  "title": "Josephine",
+  "year": "2026",
+  "poster": "posters/josephine-2026.jpg",
+  "new": false
+ },
+ "the-debut-2026": {
+  "title": "The Debut",
+  "year": "2026",
+  "poster": "posters/the-debut-2026.jpg",
+  "new": false
+ },
+ "ink-2026": {
+  "title": "Ink",
+  "year": "2026",
+  "poster": "posters/ink-2026.jpg",
+  "new": true
+ },
+ "artificial-2026": {
+  "title": "Artificial",
+  "year": "2026",
+  "poster": "posters/artificial-2026.jpg",
+  "new": false
+ },
+ "jumanji-open-world": {
+  "title": "Jumanji: Open World",
+  "year": "2026",
+  "poster": "posters/jumanji-open-world.jpg",
+  "new": false
+ }
+}
