@@ -39,7 +39,7 @@
   "ink-2026",
   "while-you-were-sleeping",
   "chef",
-  null,
+  "dune-part-two",
   null,
   "ray-gunn",
   "avengers-doomsday",
@@ -72,7 +72,6 @@
   "the-debut-2026",
   "ray-gunn",
   "avengers-doomsday",
-  "dune-part-three",
   "jumanji-open-world",
   "mr-irrelevant",
   "werwulf",
@@ -95,6 +94,8 @@
   "the-history-of-concrete": "2026-12-10",
   "union-county-2026": "2026-12-12",
   "while-you-were-sleeping": "2026-12-12",
-  "chef": "2026-12-16"
+  "chef": "2026-12-16",
+  "dune-part-two": "2026-12-18",
+  "dune-part-three": "2026-12-18"
  }
 }
