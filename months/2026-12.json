@@ -40,7 +40,7 @@
   "while-you-were-sleeping",
   "chef",
   "dune-part-two",
-  null,
+  "dune-part-three~2",
   "ray-gunn",
   "avengers-doomsday",
   "dune-part-three",
@@ -96,6 +96,7 @@
   "while-you-were-sleeping": "2026-12-12",
   "chef": "2026-12-16",
   "dune-part-two": "2026-12-18",
-  "dune-part-three": "2026-12-18"
+  "dune-part-three": "2026-12-18",
+  "dune-part-three~2": "2026-12-19"
  }
 }
