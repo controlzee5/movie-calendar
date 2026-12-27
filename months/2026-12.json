@@ -45,7 +45,7 @@
   "avengers-doomsday",
   "dune-part-three",
   "la-bola-negra",
-  null,
+  "possible-love",
   null,
   null,
   "mr-irrelevant",
@@ -70,7 +70,6 @@
  ],
  "planned": [
   "the-debut-2026",
-  "avengers-doomsday",
   "jumanji-open-world",
   "mr-irrelevant",
   "werwulf",
@@ -98,6 +97,8 @@
   "dune-part-three": "2026-12-18",
   "dune-part-three~2": "2026-12-19",
   "ray-gunn": "2026-12-21",
-  "la-bola-negra": "2026-12-23"
+  "la-bola-negra": "2026-12-23",
+  "possible-love": "2026-12-23",
+  "avengers-doomsday": "2026-12-26"
  }
 }

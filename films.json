@@ -166,5 +166,11 @@
   "year": "2026",
   "poster": "posters/la-bola-negra.jpg",
   "new": false
+ },
+ "possible-love": {
+  "title": "Possible Love",
+  "year": "2026",
+  "poster": "posters/possible-love.jpg",
+  "new": false
  }
 }
