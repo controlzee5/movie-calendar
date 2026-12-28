@@ -51,7 +51,7 @@
   "mr-irrelevant",
   "werwulf",
   "artificial-2026",
-  null,
+  "kramer-vs-kramer",
   null,
   null,
   null,
@@ -59,7 +59,9 @@
   "josephine-2026",
   "the-debut-2026"
  ],
- "tray": [],
+ "tray": [
+  "suspiria"
+ ],
  "removed": [
   "focker-in-law",
   "the-further-mis-adventures-of-cliff-booth",
@@ -99,6 +101,7 @@
   "ray-gunn": "2026-12-21",
   "la-bola-negra": "2026-12-23",
   "possible-love": "2026-12-23",
-  "avengers-doomsday": "2026-12-26"
+  "avengers-doomsday": "2026-12-26",
+  "kramer-vs-kramer": "2026-12-27"
  }
 }

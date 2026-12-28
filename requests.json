@@ -5,7 +5,8 @@
   "cell": null,
   "where": null,
   "at": "2026-12-28T05:14:16.378Z",
-  "done": false
+  "done": true,
+  "film": "suspiria"
  },
  {
   "text": "https://boxd.it/cioI",
@@ -13,7 +14,8 @@
   "cell": null,
   "where": null,
   "at": "2026-12-28T05:15:58.970Z",
-  "done": false
+  "done": false,
+  "note": "not found on Letterboxd; try pasting the film link"
  },
  {
   "text": "https://boxd.it/icFU",
@@ -21,7 +23,8 @@
   "cell": null,
   "where": null,
   "at": "2026-12-28T05:16:25.138Z",
-  "done": false
+  "done": false,
+  "note": "not found on Letterboxd; try pasting the film link"
  },
  {
   "text": "https://boxd.it/HJrc",
@@ -29,7 +32,8 @@
   "cell": null,
   "where": null,
   "at": "2026-12-28T05:16:35.370Z",
-  "done": false
+  "done": false,
+  "note": "not found on Letterboxd; try pasting the film link"
  },
  {
   "text": "https://boxd.it/b8wK",
@@ -37,6 +41,7 @@
   "cell": null,
   "where": null,
   "at": "2026-12-28T05:17:06.398Z",
-  "done": false
+  "done": false,
+  "note": "not found on Letterboxd; try pasting the film link"
  }
 ]

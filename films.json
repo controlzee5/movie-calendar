@@ -172,5 +172,17 @@
   "year": "2026",
   "poster": "posters/possible-love.jpg",
   "new": false
+ },
+ "kramer-vs-kramer": {
+  "title": "Kramer vs. Kramer",
+  "year": "1979",
+  "poster": "posters/kramer-vs-kramer.jpg",
+  "new": false
+ },
+ "suspiria": {
+  "title": "Suspiria",
+  "year": "1977",
+  "poster": "posters/suspiria.jpg",
+  "new": false
  }
 }
