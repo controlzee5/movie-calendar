@@ -184,5 +184,35 @@
   "year": "1977",
   "poster": "posters/suspiria.jpg",
   "new": false
+ },
+ "rise-of-the-guardians": {
+  "title": "Rise of the Guardians",
+  "year": "2012",
+  "poster": "posters/rise-of-the-guardians.jpg",
+  "new": false
+ },
+ "suspiria-2018": {
+  "title": "Suspiria",
+  "year": "2018",
+  "poster": "posters/suspiria-2018.jpg",
+  "new": false
+ },
+ "the-lighthouse-2019": {
+  "title": "The Lighthouse",
+  "year": "2019",
+  "poster": "posters/the-lighthouse-2019.jpg",
+  "new": false
+ },
+ "blade-runner-2049": {
+  "title": "Blade Runner 2049",
+  "year": "2017",
+  "poster": "posters/blade-runner-2049.jpg",
+  "new": false
+ },
+ "evil-does-not-exist": {
+  "title": "Evil Does Not Exist",
+  "year": "2023",
+  "poster": "posters/evil-does-not-exist.jpg",
+  "new": false
  }
 }

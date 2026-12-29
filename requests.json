@@ -50,7 +50,8 @@
   "cell": null,
   "where": null,
   "at": "2026-12-28T19:11:05.398Z",
-  "done": false
+  "done": true,
+  "film": "suspiria-2018"
  },
  {
   "text": "The lighthouse 2019",
@@ -58,7 +59,8 @@
   "cell": null,
   "where": null,
   "at": "2026-12-28T19:27:26.604Z",
-  "done": false
+  "done": true,
+  "film": "the-lighthouse-2019"
  },
  {
   "text": "Blade runner 2049",
@@ -66,7 +68,8 @@
   "cell": null,
   "where": null,
   "at": "2026-12-28T19:27:40.272Z",
-  "done": false
+  "done": true,
+  "film": "blade-runner-2049"
  },
  {
   "text": "Evil does not exist",
@@ -74,6 +77,7 @@
   "cell": null,
   "where": null,
   "at": "2026-12-28T19:27:50.770Z",
-  "done": false
+  "done": true,
+  "film": "evil-does-not-exist"
  }
 ]

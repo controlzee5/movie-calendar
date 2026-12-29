@@ -52,7 +52,7 @@
   "werwulf",
   "the-debut-2026",
   "kramer-vs-kramer",
-  null,
+  "rise-of-the-guardians",
   null,
   null,
   "jumanji-open-world",
@@ -60,7 +60,11 @@
   "artificial-2026"
  ],
  "tray": [
-  "suspiria"
+  "suspiria",
+  "suspiria-2018",
+  "the-lighthouse-2019",
+  "blade-runner-2049",
+  "evil-does-not-exist"
  ],
  "removed": [
   "focker-in-law",
@@ -102,6 +106,7 @@
   "la-bola-negra": "2026-12-23",
   "possible-love": "2026-12-23",
   "avengers-doomsday": "2026-12-26",
-  "kramer-vs-kramer": "2026-12-27"
+  "kramer-vs-kramer": "2026-12-27",
+  "rise-of-the-guardians": "2026-12-28"
  }
 }
