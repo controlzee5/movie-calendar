@@ -63,7 +63,6 @@
   "evil-does-not-exist"
  ],
  "removed": [
-  "focker-in-law",
   "the-further-mis-adventures-of-cliff-booth",
   "paper-tiger-2026",
   "its-a-wonderful-life",
@@ -112,6 +111,7 @@
   "enchanted": "2026-12-29"
  },
  "deleted": [
-  "suspiria"
+  "suspiria",
+  "focker-in-law"
  ]
 }
