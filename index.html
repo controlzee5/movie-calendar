@@ -235,8 +235,10 @@ async function boot(){
   try{films=await ghGet('films.json')}catch(_){}if(!films)films=await (await fetch('films.json',{cache:'no-store'})).json();
   let months=[];try{months=await ghGet('months.json')}catch(_){}if(!months?.length)try{months=await (await fetch('months.json',{cache:'no-store'})).json()}catch(_){}
   $('#month').innerHTML=months.map(m=>{const [y,mm]=m.split('-');return `<option value="${esc(m)}">${MN[+mm-1].slice(0,3)} ${esc(y)}</option>`}).join('');
-  $('#month').value=months[months.length-1];
-  $('#month').onchange=()=>loadMonth($('#month').value);
+  let pick=null;try{pick=localStorage.getItem('mc-month')}catch(_){}
+  const n=new Date(),cur=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`;
+  $('#month').value=months.includes(pick)?pick:months.includes(cur)?cur:months[months.length-1];
+  $('#month').onchange=()=>{try{localStorage.setItem('mc-month',$('#month').value)}catch(_){}loadMonth($('#month').value)};
   try{TR=(await ghGet('tray.json'))||[]}catch(_){}
   await loadMonth($('#month').value);loadReqs();if(!KEY)st('View only: tap ⚙︎ to add your saving key.')}
 $('#keyb').onclick=()=>{$('#key').value=KEY;$('#keyd').showModal()};$('#kclose').onclick=()=>$('#keyd').close();
