@@ -47,8 +47,8 @@
   "la-bola-negra",
   "possible-love",
   null,
-  "the-lighthouse-2019",
-  "werwulf",
+  null,
+  null,
   "mr-irrelevant",
   "the-debut-2026",
   "kramer-vs-kramer",
@@ -56,8 +56,8 @@
   "enchanted",
   "blade-runner-2049",
   null,
-  "suspiria-2018",
-  null
+  "the-lighthouse-2019",
+  "werwulf"
  ],
  "tray": [
   "evil-does-not-exist"
@@ -65,7 +65,8 @@
  "removed": [
   "jumanji-open-world",
   "josephine-2026",
-  "artificial-2026"
+  "artificial-2026",
+  "suspiria-2018"
  ],
  "planned": [
   "the-debut-2026",
