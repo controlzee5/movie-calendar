@@ -68,6 +68,15 @@
   "artificial-2026",
   "suspiria-2018"
  ],
+ "deleted": [
+  "suspiria",
+  "focker-in-law",
+  "the-further-mis-adventures-of-cliff-booth",
+  "interstellar",
+  "paper-tiger-2026",
+  "elsinore",
+  "its-a-wonderful-life"
+ ],
  "planned": [
   "jumanji-open-world",
   "mr-irrelevant",
@@ -105,14 +114,5 @@
   "kramer-vs-kramer": "2026-12-27",
   "rise-of-the-guardians": "2026-12-28",
   "enchanted": "2026-12-29"
- },
- "deleted": [
-  "suspiria",
-  "focker-in-law",
-  "the-further-mis-adventures-of-cliff-booth",
-  "interstellar",
-  "paper-tiger-2026",
-  "elsinore",
-  "its-a-wonderful-life"
- ]
+ }
 }
