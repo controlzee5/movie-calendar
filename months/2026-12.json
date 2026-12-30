@@ -60,7 +60,6 @@
   "artificial-2026"
  ],
  "tray": [
-  "suspiria",
   "evil-does-not-exist"
  ],
  "removed": [
@@ -111,5 +110,8 @@
   "kramer-vs-kramer": "2026-12-27",
   "rise-of-the-guardians": "2026-12-28",
   "enchanted": "2026-12-29"
- }
+ },
+ "deleted": [
+  "suspiria"
+ ]
 }
