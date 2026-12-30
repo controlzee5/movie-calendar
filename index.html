@@ -117,13 +117,13 @@ function render(){
 
 function renderSel(){const p=$('#sel');let h='<h2>Selected</h2><div class="acts">';
   if(!sel)h+='<p>Tap a poster or an empty day.</p>';
-  else if(sel.from==='tray')h+='<p>Tap a day to place it.</p><button data-a="clear" aria-label="Cancel">✕</button>';
+  else if(sel.from==='tray')h+='<p>Tap a day to place it.</p><button data-a="del" style="flex:0 0 auto">Delete</button><button data-a="clear" aria-label="Cancel">✕</button>';
   else{const k=doc.cells[sel.i];
     if(k)h+=`<button data-a="plan">${isPlan(k)?'Watched':'Planned'}</button><button data-a="replace">Replace</button><button data-a="remove">Remove</button><button data-a="clear" aria-label="Cancel">✕</button>`;
     else h+='<button data-a="add">Add a film</button><button data-a="clear" aria-label="Cancel">✕</button>'}
   p.innerHTML=h+'</div>'}
 
-function snapshot(){hist.push(JSON.stringify({cells:doc.cells,tray:doc.tray,removed:doc.removed,planned:doc.planned||[]}));if(hist.length>50)hist.shift()}
+function snapshot(){hist.push(JSON.stringify({cells:doc.cells,tray:doc.tray,removed:doc.removed,planned:doc.planned||[],deleted:doc.deleted||[]}));if(hist.length>50)hist.shift()}
 let saving=Promise.resolve();
 let tmr=null;
 function save(){render();st(KEY?'Saving…':'Not saved: add your saving key (⚙︎).');if(!KEY)return;clearTimeout(tmr);
@@ -165,6 +165,7 @@ $('#tray').addEventListener('click',e=>{const b=e.target.closest('button[data-k]
 $('#sel').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;
   if(a==='clear'){sel=null;render()}
   if(a==='plan'){snapshot();const k=doc.cells[sel.i];doc.planned=isPlan(k)?doc.planned.filter(x=>x!==k):[...(doc.planned||[]),k];save()}
+  if(a==='del'&&sel.from==='tray'){snapshot();pull(sel.k);(doc.deleted=doc.deleted||[]).push(sel.k);sel=null;save()}
   if(a==='remove'){snapshot();const k=doc.cells[sel.i];doc.cells[sel.i]=null;(doc.removed=doc.removed||[]).push(k);sel=null;save()}
   if(a==='replace'||a==='add'){pickFor=sel.i;openPick()}});
 $('#undo').onclick=()=>{const h=hist.pop();if(!h)return;Object.assign(doc,JSON.parse(h));sel=null;save()};

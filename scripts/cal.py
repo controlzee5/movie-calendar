@@ -59,7 +59,8 @@ json.dump(films,open(FJ,'w'),indent=1)
 L=json.load(open(layout_in)) if layout_in else {}
 cells=L.get('cells') or [None]*35; tray=L.get('tray',[]); removed=L.get('removed',[])
 keys=[k for k,_ in entries]; planned=[p for p in L.get('planned',[]) if p not in keys]  # logged planned films turn full opacity in place
-placed=set(c for c in cells if c)|set(tray)|set(removed)
+deleted=L.get('deleted',[])
+placed=set(c for c in cells if c)|set(tray)|set(removed)|set(deleted)
 todo=[(k,d) for k,d in entries if k not in placed]
 def row_of(d): return min((off+int(d[8:])-1)//7,4)
 def cell_of(d): return off+int(d[8:])-1
@@ -95,7 +96,7 @@ else:
             t=cell_of(d); i=min(fr,key=lambda j:(abs(j-t),j<t))
         cells[i]=k
 out={'month':month,'bg':bg,'xs':xs,'ys':ys[:6],'rows':nrows,'offset':off,'days':calendar.monthrange(Y,M)[1],
-     'cells':cells,'tray':tray,'removed':removed,'planned':planned,'watched':{**L.get('watched',{}),**{k:d for k,d in entries}}}
+     'cells':cells,'tray':tray,'removed':removed,'deleted':deleted,'planned':planned,'watched':{**L.get('watched',{}),**{k:d for k,d in entries}}}
 os.makedirs(site+'/months',exist_ok=True)
 json.dump(out,open(f'{site}/months/{month}.json','w'),indent=1)
 MJ=site+'/months.json'; ms=json.load(open(MJ)) if os.path.exists(MJ) else []
