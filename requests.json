@@ -14,8 +14,8 @@
   "cell": null,
   "where": null,
   "at": "2026-12-28T05:15:58.970Z",
-  "done": false,
-  "note": "not found on Letterboxd; try pasting the film link"
+  "done": true,
+  "film": "suspiria-2018"
  },
  {
   "text": "https://boxd.it/icFU",
@@ -23,8 +23,8 @@
   "cell": null,
   "where": null,
   "at": "2026-12-28T05:16:25.138Z",
-  "done": false,
-  "note": "not found on Letterboxd; try pasting the film link"
+  "done": true,
+  "film": "the-lighthouse-2019"
  },
  {
   "text": "https://boxd.it/HJrc",
@@ -32,8 +32,8 @@
   "cell": null,
   "where": null,
   "at": "2026-12-28T05:16:35.370Z",
-  "done": false,
-  "note": "not found on Letterboxd; try pasting the film link"
+  "done": true,
+  "film": "evil-does-not-exist"
  },
  {
   "text": "https://boxd.it/b8wK",
@@ -41,8 +41,8 @@
   "cell": null,
   "where": null,
   "at": "2026-12-28T05:17:06.398Z",
-  "done": false,
-  "note": "not found on Letterboxd; try pasting the film link"
+  "done": true,
+  "film": "blade-runner-2049"
  },
  {
   "text": "Suspiria 2018",

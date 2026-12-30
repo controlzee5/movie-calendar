@@ -214,5 +214,11 @@
   "year": "2023",
   "poster": "posters/evil-does-not-exist.jpg",
   "new": false
+ },
+ "enchanted": {
+  "title": "Enchanted",
+  "year": "2007",
+  "poster": "posters/enchanted.jpg",
+  "new": false
  }
 }
