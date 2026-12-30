@@ -54,7 +54,7 @@
   "kramer-vs-kramer",
   "rise-of-the-guardians",
   "enchanted",
-  null,
+  "blade-runner-2049",
   null,
   "suspiria-2018",
   "artificial-2026"
@@ -64,8 +64,7 @@
  ],
  "removed": [
   "jumanji-open-world",
-  "josephine-2026",
-  "blade-runner-2049"
+  "josephine-2026"
  ],
  "planned": [
   "the-debut-2026",
@@ -75,7 +74,6 @@
   "elsinore",
   "josephine-2026",
   "suspiria-2018",
-  "blade-runner-2049",
   "werwulf",
   "the-lighthouse-2019"
  ],
