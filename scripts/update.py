@@ -16,7 +16,12 @@ reqs=json.load(open(RJ)) if os.path.exists(RJ) else []
 films=json.load(open(f'{root}/films.json'))
 for q in reqs:
     if q.get('done'): continue
-    t=q['text'].strip(); m=re.search(r'letterboxd\.com/film/([^/?#]+)',t)
+    t=q['text'].strip()
+    b=re.search(r'https?://boxd\.it/\w+',t)
+    if b:  # Letterboxd app share links are boxd.it short links: follow the redirect
+        r=subprocess.run(['curl','-sIL','-m','30','-A','Mozilla/5.0','-o','/dev/null','-w','%{url_effective}',b.group(0)],capture_output=True,text=True)
+        t=r.stdout.strip() or t
+    m=re.search(r'letterboxd\.com/(?:[^/]+/)?film/([^/?#]+)',t)
     cands=[m.group(1)] if m else []
     if not m:
         y=re.search(r'\b(19|20)\d{2}\b',t); base=re.sub(r'[^a-z0-9]+','-',re.sub(r'\b(19|20)\d{2}\b','',t.lower()).replace("'",'')).strip('-')
@@ -30,8 +35,10 @@ for q in reqs:
     mp=f"{root}/months/{q.get('month')}.json"
     if os.path.exists(mp):
         d=json.load(open(mp)); i=q.get('cell')
+        if slug in d['cells'] or slug in d.get('tray',[]):  # already on this month (e.g. re-requested by title)
+            q['done']=True; q['film']=slug; q.pop('note',None); continue
         if i is not None and i<len(d['cells']) and not d['cells'][i]: d['cells'][i]=slug
         else: d.setdefault('tray',[]).append(slug)
         json.dump(d,open(mp,'w'),indent=1)
-    q['done']=True; q['film']=slug
+    q['done']=True; q['film']=slug; q.pop('note',None)
 json.dump(reqs,open(RJ,'w'),indent=1)
