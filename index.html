@@ -17,8 +17,8 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink);background:#262
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button.pri{background:var(--acc);border-color:var(--acc);color:#111;font-weight:700}
 button:disabled{opacity:.4;cursor:default}
-button.arr{padding:0;width:30px;font-size:22px;flex:0 0 30px}
-.bar{display:flex;gap:4px;margin:12px 0 14px}.bar>*{flex:none}.bar>button:not(.arr){padding:0 10px}.bar select{padding:0 4px}#keyb{padding:0 12px}
+#stage button.arr{position:absolute;z-index:5;top:1.6%;height:8.4%;width:13%;min-height:0;padding:0;background:#fff;border:2px solid #ccc;color:#111;font-size:30px;font-weight:700;border-radius:10px}#prevm{left:3.5%}#nextm{right:3.5%}#stage button.arr:disabled{opacity:.25}
+.bar{display:flex;gap:8px;margin:12px 0 14px}.bar>*{flex:none}#keyb{padding:0 12px}
 #stage{position:relative;width:100%;aspect-ratio:1197/1591;background:#fff;border-radius:4px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 #stage>img{position:absolute;inset:0;width:100%;height:100%}
 .cell{position:absolute;padding:0;border:0;border-radius:0;background:transparent;min-height:0;cursor:pointer}
@@ -53,12 +53,12 @@ dialog::backdrop{background:#000a}
 <div>
   <div style="display:flex;justify-content:space-between;align-items:center"><h1>Movie Calendar</h1><button id="keyb" aria-label="Settings">⚙︎</button></div>
   <div class="bar">
-    <button id="prevm" class="arr" aria-label="Previous month">‹</button><select id="month" aria-label="Month"></select><button id="nextm" class="arr" aria-label="Next month">›</button>
+    <select id="month" aria-label="Month"></select>
     <button id="undo" disabled>Undo</button>
     <button id="dl" class="pri">Download</button>
   </div>
   <section class="panel" id="sel"><h2>Selected</h2><p>Nothing selected. Tap a poster or an empty day.</p></section>
-  <div id="stage"><img id="bg" alt=""></div>
+  <div id="stage"><img id="bg" alt=""><button id="prevm" class="arr" aria-label="Previous month">‹</button><button id="nextm" class="arr" aria-label="Next month">›</button></div>
   <p id="status"></p>
 </div>
 <aside>
@@ -242,7 +242,7 @@ async function boot(){
   $('#month').onchange=()=>{try{localStorage.setItem('mc-month',$('#month').value)}catch(_){}loadMonth($('#month').value)};
   const arrows=()=>{const i=months.indexOf($('#month').value);$('#prevm').disabled=i<=0;$('#nextm').disabled=i>=months.length-1};
   const step=d=>{const i=months.indexOf($('#month').value)+d;if(i<0||i>=months.length)return;$('#month').value=months[i];$('#month').onchange()};
-  $('#prevm').onclick=()=>step(-1);$('#nextm').onclick=()=>step(1);
+  for(const [id,d] of [['#prevm',-1],['#nextm',1]]){const b=$(id);b.onclick=e=>{e.stopPropagation();step(d)};b.onpointerdown=e=>e.stopPropagation()}
   $('#month').addEventListener('change',arrows);arrows();
   {const oc=$('#month').onchange;$('#month').onchange=()=>{oc();arrows()}}
   try{TR=(await ghGet('tray.json'))||[]}catch(_){}
