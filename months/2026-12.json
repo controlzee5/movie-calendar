@@ -63,7 +63,6 @@
   "evil-does-not-exist"
  ],
  "removed": [
-  "paper-tiger-2026",
   "its-a-wonderful-life",
   "elsinore",
   "jumanji-open-world",
@@ -112,6 +111,7 @@
   "suspiria",
   "focker-in-law",
   "the-further-mis-adventures-of-cliff-booth",
-  "interstellar"
+  "interstellar",
+  "paper-tiger-2026"
  ]
 }
