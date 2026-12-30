@@ -35,7 +35,7 @@
   null,
   null,
   null,
-  "suspiria-2018",
+  null,
   "artificial-2026",
   null,
   null,
@@ -60,7 +60,9 @@
   null
  ],
  "tray": [],
- "removed": [],
+ "removed": [
+  "suspiria-2018"
+ ],
  "deleted": [],
  "planned": [
   "the-take-2027",
