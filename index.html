@@ -35,6 +35,7 @@ section h2{font-size:19px;margin:0 0 8px}
 .tray button{padding:0;width:64px;aspect-ratio:2/3;min-height:0;overflow:hidden;border-radius:4px;border:2px solid transparent;background:#000}
 .tray button img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .tray button.sel{border-color:var(--acc)}
+.tray button{position:relative}.xdel{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#111c;border:2px solid #fff;color:#fff;font-size:12px;line-height:20px;text-align:center;font-weight:700}
 .empty{color:var(--mute);font-size:15px;margin:0}
 dialog{background:#1d1d1c;color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(560px,94vw);max-height:86vh;padding:16px}
 dialog::backdrop{background:#000a}
@@ -112,7 +113,7 @@ function render(){
     if(k){const im=document.createElement('img');im.src=film(k).poster;im.alt='';b.append(im)}
     s.append(b)}
   const t=$('#tray');const list=[...(doc.tray||[]),...(doc.removed||[])];
-  t.innerHTML=list.length?list.map(k=>`<button data-k="${esc(k)}" class="${sel&&sel.from==='tray'&&sel.k===k?'sel':''}" title="${esc(film(k).title)}" aria-label="${esc(film(k).title)}"><img src="${esc(film(k).poster)}" alt=""></button>`).join(''):'<p class="empty">Everything is on the calendar.</p>';
+  t.innerHTML=list.length?list.map(k=>`<button data-k="${esc(k)}" class="${sel&&sel.from==='tray'&&sel.k===k?'sel':''}" title="${esc(film(k).title)}" aria-label="${esc(film(k).title)}"><img src="${esc(film(k).poster)}" alt="">${sel&&sel.from==='tray'&&sel.k===k?'<span class="xdel" data-del="1" role="button" aria-label="Delete">✕</span>':''}</button>`).join(''):'<p class="empty">Everything is on the calendar.</p>';
   renderSel();$('#undo').disabled=!hist.length}
 
 function renderSel(){const p=$('#sel');let h='<h2>Selected</h2><div class="acts">';
@@ -160,6 +161,7 @@ $('#stage').addEventListener('keydown',e=>{const b=e.target.closest('.cell');if(
 $('#stage').addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('.cell');if(b)tapCell(+b.dataset.i)}});
 
 $('#tray').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
+  if(e.target.closest('[data-del]')){snapshot();pull(k);(doc.deleted=doc.deleted||[]).push(k);sel=null;save();return}
   if(sel&&sel.from==='cell'&&doc.cells[sel.i]==null){const i=sel.i;sel={from:'tray',k};moveTo(i);return}
   sel=sel&&sel.from==='tray'&&sel.k===k?null:{from:'tray',k};render()});
 $('#sel').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;
