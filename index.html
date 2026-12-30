@@ -35,7 +35,7 @@ section h2{font-size:19px;margin:0 0 8px}
 .tray button{padding:0;width:64px;aspect-ratio:2/3;min-height:0;overflow:hidden;border-radius:4px;border:2px solid transparent;background:#000}
 .tray button img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .tray button.sel{border-color:var(--acc)}
-.tray button{position:relative}.xdel{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#111c;border:2px solid #fff;color:#fff;font-size:12px;line-height:20px;text-align:center;font-weight:700}
+.tray button{position:relative;touch-action:pan-y}.tray button.ghosted img{opacity:.35}#trayp.over{outline:3px dashed var(--grn);outline-offset:-3px}.xdel{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#111c;border:2px solid #fff;color:#fff;font-size:12px;line-height:20px;text-align:center;font-weight:700}
 .empty{color:var(--mute);font-size:15px;margin:0}
 dialog{background:#1d1d1c;color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(560px,94vw);max-height:86vh;padding:16px}
 dialog::backdrop{background:#000a}
@@ -141,28 +141,38 @@ function tapCell(i){
   if(sel&&!(sel.from==='cell'&&sel.i===i)&&(sel.from==='tray'||doc.cells[sel.i])){moveTo(i);return}
   sel=sel&&sel.from==='cell'&&sel.i===i?null:{from:'cell',i};render()}
 
-// pointer drag (mouse + touch)
-let drag=null,lastTap={i:-1,t:0};
+// pointer drag (mouse + touch): calendar <-> calendar, calendar <-> off-the-calendar tray
+let drag=null,lastTap={i:-1,t:0},noClick=false;
+const kOf=d=>d.src==='cell'?doc.cells[d.i]:d.k;
+const hit=(x,y)=>{const els=document.elementsFromPoint(x,y);return {cell:els.find(e=>e.classList?.contains('cell')),tray:els.find(e=>e.id==='trayp')}};
+function clearHL(){document.querySelectorAll('.cell.over,.cell.ghosted,.tray button.ghosted').forEach(c=>c.classList.remove('over','ghosted'));$('#trayp').classList.remove('over')}
 $('#stage').addEventListener('pointerdown',e=>{const b=e.target.closest('.cell');if(!b||e.button>0)return;
-  const i=+b.dataset.i;drag={i,x:e.clientX,y:e.clientY,on:false,id:e.pointerId,b};});
+  drag={src:'cell',i:+b.dataset.i,x:e.clientX,y:e.clientY,on:false,id:e.pointerId,b}});
+$('#tray').addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-k]');if(!b||e.button>0||e.target.closest('[data-del]'))return;
+  drag={src:'tray',k:b.dataset.k,x:e.clientX,y:e.clientY,on:false,id:e.pointerId,b}});
 addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
-  if(!drag.on){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8||!doc.cells[drag.i])return;
-    drag.on=true;const g=$('#ghost');g.src=film(doc.cells[drag.i]).poster;g.style.display='block';drag.b.classList.add('ghosted');try{drag.b.setPointerCapture(e.pointerId)}catch(_){}}
+  if(!drag.on){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8||!kOf(drag))return;
+    drag.on=true;const g=$('#ghost');g.src=film(kOf(drag)).poster;g.style.display='block';drag.b.classList.add('ghosted');try{drag.b.setPointerCapture(e.pointerId)}catch(_){}}
   e.preventDefault();const g=$('#ghost');g.style.left=(e.clientX-45)+'px';g.style.top=(e.clientY-67)+'px';
-  document.querySelectorAll('.cell.over').forEach(c=>c.classList.remove('over'));
-  const t=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList?.contains('cell'));if(t&&t!==drag.b)t.classList.add('over')},{passive:false});
+  clearHL();drag.b.classList.add('ghosted');const h=hit(e.clientX,e.clientY);
+  if(h.cell&&h.cell!==drag.b)h.cell.classList.add('over');else if(h.tray&&drag.src==='cell')$('#trayp').classList.add('over')},{passive:false});
 addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;
-  $('#ghost').style.display='none';document.querySelectorAll('.cell.over,.cell.ghosted').forEach(c=>c.classList.remove('over','ghosted'));
-  if(!d.on){const now=Date.now(),k=doc.cells[d.i];
+  $('#ghost').style.display='none';clearHL();
+  if(!d.on){if(d.src==='tray')return; // tray taps are handled by its click handler
+    const now=Date.now(),k=doc.cells[d.i];
     if(k&&lastTap.i===d.i&&now-lastTap.t<350){lastTap={i:-1,t:0};snapshot();doc.planned=isPlan(k)?doc.planned.filter(x=>x!==k):[...(doc.planned||[]),k];sel=null;save();return}
     lastTap={i:d.i,t:now};tapCell(d.i);return}
-  const t=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList?.contains('cell'));
-  if(t&&+t.dataset.i!==d.i){sel={from:'cell',i:d.i};moveTo(+t.dataset.i)}});
-addEventListener('pointercancel',()=>{if(drag){drag.b.classList.remove('ghosted');drag=null;$('#ghost').style.display='none'}});
+  noClick=true;setTimeout(()=>noClick=false,400);
+  const h=hit(e.clientX,e.clientY);
+  if(h.cell){const t=+h.cell.dataset.i;
+    if(d.src==='cell'&&t!==d.i){sel={from:'cell',i:d.i};moveTo(t)}
+    else if(d.src==='tray'){sel={from:'tray',k:d.k};moveTo(t)}}
+  else if(h.tray&&d.src==='cell'){snapshot();const k=doc.cells[d.i];doc.cells[d.i]=null;(doc.removed=doc.removed||[]).push(k);sel=null;save()}});
+addEventListener('pointercancel',()=>{if(drag){clearHL();drag=null;$('#ghost').style.display='none'}});
 $('#stage').addEventListener('keydown',e=>{const b=e.target.closest('.cell');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tapCell(+b.dataset.i)}});
 $('#stage').addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('.cell');if(b)tapCell(+b.dataset.i)}});
 
-$('#tray').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
+$('#tray').addEventListener('click',e=>{if(noClick)return;const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
   if(e.target.closest('[data-del]')){snapshot();pull(k);(doc.deleted=doc.deleted||[]).push(k);sel=null;save();return}
   if(sel&&sel.from==='cell'&&doc.cells[sel.i]==null){const i=sel.i;sel={from:'tray',k};moveTo(i);return}
   sel=sel&&sel.from==='tray'&&sel.k===k?null:{from:'tray',k};render()});
