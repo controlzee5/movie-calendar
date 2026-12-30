@@ -17,7 +17,8 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink);background:#262
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button.pri{background:var(--acc);border-color:var(--acc);color:#111;font-weight:700}
 button:disabled{opacity:.4;cursor:default}
-.bar{display:flex;gap:8px;margin:12px 0 14px}.bar>*{flex:none}#keyb{padding:0 12px}
+button.arr{padding:0;width:30px;font-size:22px;flex:0 0 30px}
+.bar{display:flex;gap:4px;margin:12px 0 14px}.bar>*{flex:none}.bar>button:not(.arr){padding:0 10px}.bar select{padding:0 4px}#keyb{padding:0 12px}
 #stage{position:relative;width:100%;aspect-ratio:1197/1591;background:#fff;border-radius:4px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 #stage>img{position:absolute;inset:0;width:100%;height:100%}
 .cell{position:absolute;padding:0;border:0;border-radius:0;background:transparent;min-height:0;cursor:pointer}
@@ -50,11 +51,11 @@ dialog::backdrop{background:#000a}
 </style></head><body>
 <main>
 <div>
-  <h1>Movie Calendar</h1>
+  <div style="display:flex;justify-content:space-between;align-items:center"><h1>Movie Calendar</h1><button id="keyb" aria-label="Settings">⚙︎</button></div>
   <div class="bar">
-    <select id="month" aria-label="Month"></select>
+    <button id="prevm" class="arr" aria-label="Previous month">‹</button><select id="month" aria-label="Month"></select><button id="nextm" class="arr" aria-label="Next month">›</button>
     <button id="undo" disabled>Undo</button>
-    <button id="dl" class="pri">Download</button><button id="keyb" aria-label="Settings">⚙︎</button>
+    <button id="dl" class="pri">Download</button>
   </div>
   <section class="panel" id="sel"><h2>Selected</h2><p>Nothing selected. Tap a poster or an empty day.</p></section>
   <div id="stage"><img id="bg" alt=""></div>
@@ -239,6 +240,11 @@ async function boot(){
   const n=new Date(),cur=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`;
   $('#month').value=months.includes(pick)?pick:months.includes(cur)?cur:months[months.length-1];
   $('#month').onchange=()=>{try{localStorage.setItem('mc-month',$('#month').value)}catch(_){}loadMonth($('#month').value)};
+  const arrows=()=>{const i=months.indexOf($('#month').value);$('#prevm').disabled=i<=0;$('#nextm').disabled=i>=months.length-1};
+  const step=d=>{const i=months.indexOf($('#month').value)+d;if(i<0||i>=months.length)return;$('#month').value=months[i];$('#month').onchange()};
+  $('#prevm').onclick=()=>step(-1);$('#nextm').onclick=()=>step(1);
+  $('#month').addEventListener('change',arrows);arrows();
+  {const oc=$('#month').onchange;$('#month').onchange=()=>{oc();arrows()}}
   try{TR=(await ghGet('tray.json'))||[]}catch(_){}
   await loadMonth($('#month').value);loadReqs();if(!KEY)st('View only: tap ⚙︎ to add your saving key.')}
 $('#keyb').onclick=()=>{$('#key').value=KEY;$('#keyd').showModal()};$('#kclose').onclick=()=>$('#keyd').close();
