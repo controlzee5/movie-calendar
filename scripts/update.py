@@ -35,10 +35,13 @@ for q in reqs:
     mp=f"{root}/months/{q.get('month')}.json"
     if os.path.exists(mp):
         d=json.load(open(mp)); i=q.get('cell')
-        if slug in d['cells'] or slug in d.get('tray',[]):  # already on this month (e.g. re-requested by title)
+        TJ=f'{root}/tray.json'
+        if slug in d['cells'] or slug in d.get('tray',[]) or (os.path.exists(TJ) and slug in json.load(open(TJ))):  # already on this month (e.g. re-requested by title)
             q['done']=True; q['film']=slug; q.pop('note',None); continue
         if i is not None and i<len(d['cells']) and not d['cells'][i]: d['cells'][i]=slug
-        else: d.setdefault('tray',[]).append(slug)
+        else:
+            TJ=f'{root}/tray.json'; tr=json.load(open(TJ)) if os.path.exists(TJ) else []
+            if slug not in tr: tr.append(slug); json.dump(tr,open(TJ,'w'),indent=1)
         json.dump(d,open(mp,'w'),indent=1)
     q['done']=True; q['film']=slug; q.pop('note',None)
 json.dump(reqs,open(RJ,'w'),indent=1)

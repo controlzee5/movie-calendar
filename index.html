@@ -88,7 +88,7 @@ async function ghPut(path,obj,msg){if(!KEY)throw new Error('add your saving key 
   const r=await fetch(API+path,{method:'PUT',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+KEY},body:JSON.stringify(body)});
   if(r.status===409||r.status===422){throw new Error('the calendar changed elsewhere; reload and redo the last edit')}
   if(!r.ok)throw new Error('GitHub '+r.status);const j=await r.json();shas[path]=j.content.sha}
-let db=true,films={},doc=null,mkey=null,sel=null,hist=[];
+let TR=[],db=true,films={},doc=null,mkey=null,sel=null,hist=[];
 const base=k=>k.split('~')[0];
 const film=k=>films[base(k)]||{title:k,poster:''};
 const st=m=>$('#status').textContent=m;
@@ -112,7 +112,7 @@ function render(){
     if(k&&isPlan(k))b.classList.add('plan');
     if(k){const im=document.createElement('img');im.src=film(k).poster;im.alt='';b.append(im)}
     s.append(b)}
-  const t=$('#tray');const list=[...(doc.tray||[]),...(doc.removed||[])];
+  const t=$('#tray');const list=TR;
   t.innerHTML=list.length?list.map(k=>`<button data-k="${esc(k)}" class="${sel&&sel.from==='tray'&&sel.k===k?'sel':''}" title="${esc(film(k).title)}" aria-label="${esc(film(k).title)}"><img src="${esc(film(k).poster)}" alt="">${sel&&sel.from==='tray'&&sel.k===k?'<span class="xdel" data-del="1" role="button" aria-label="Delete">✕</span>':''}</button>`).join(''):'<p class="empty">Everything is on the calendar.</p>';
   $('#trayp').classList.toggle('tgt',!!(sel&&sel.from==='cell'&&doc.cells[sel.i]));
   renderSel();$('#undo').disabled=!hist.length}
@@ -125,17 +125,19 @@ function renderSel(){const p=$('#sel');let h='<h2>Selected</h2><div class="acts"
     else h+='<button data-a="add">Add a film</button><button data-a="clear" aria-label="Cancel">✕</button>'}
   p.innerHTML=h+'</div>'}
 
-function snapshot(){hist.push(JSON.stringify({cells:doc.cells,tray:doc.tray,removed:doc.removed,planned:doc.planned||[],deleted:doc.deleted||[]}));if(hist.length>50)hist.shift()}
+function snapshot(){hist.push(JSON.stringify({cells:doc.cells,tray:doc.tray,removed:doc.removed,planned:doc.planned||[],deleted:doc.deleted||[],TR}));if(hist.length>50)hist.shift()}
 let saving=Promise.resolve();
 let tmr=null;
 function save(){render();st(KEY?'Saving…':'Not saved: add your saving key (⚙︎).');if(!KEY)return;clearTimeout(tmr);
   tmr=setTimeout(()=>{const d=JSON.parse(JSON.stringify(doc)),m=mkey;
-    saving=saving.then(()=>ghPut('months/'+m+'.json',d,'Edit '+m)).then(()=>st('Saved.'),e=>st('Could not save: '+(e.message||e)))},1200)}
-function pull(k){doc.tray=(doc.tray||[]).filter(x=>x!==k);doc.removed=(doc.removed||[]).filter(x=>x!==k)}
+    const tr=[...TR];saving=saving.then(()=>ghPut('months/'+m+'.json',d,'Edit '+m)).then(()=>ghPut('tray.json',tr,'Edit tray')).then(()=>st('Saved.'),e=>st('Could not save: '+(e.message||e)))},1200)}
+function pull(k){TR=TR.filter(x=>x!==k);doc.tray=(doc.tray||[]).filter(x=>x!==k);doc.removed=(doc.removed||[]).filter(x=>x!==k)}
+function toTray(k){(doc.removed=doc.removed||[]).includes(k)||doc.removed.push(k);TR.includes(k)||TR.push(k)}
+function delTray(k){TR=TR.filter(x=>x!==k)}
 function moveTo(i){ // apply current selection to cell i
   if(!sel)return;snapshot();
   if(sel.from==='cell'){const a=doc.cells[sel.i];doc.cells[sel.i]=doc.cells[i];doc.cells[i]=a}
-  else{const old=doc.cells[i];pull(sel.k);doc.cells[i]=sel.k;if(old)(doc.removed=doc.removed||[]).push(old)}
+  else{const old=doc.cells[i];pull(sel.k);doc.cells[i]=sel.k;if(old)toTray(old)}
   sel=null;save()}
 
 function tapCell(i){
@@ -168,24 +170,24 @@ addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const d=
   if(h.cell){const t=+h.cell.dataset.i;
     if(d.src==='cell'&&t!==d.i){sel={from:'cell',i:d.i};moveTo(t)}
     else if(d.src==='tray'){sel={from:'tray',k:d.k};moveTo(t)}}
-  else if(h.tray&&d.src==='cell'){snapshot();const k=doc.cells[d.i];doc.cells[d.i]=null;(doc.removed=doc.removed||[]).push(k);sel=null;save()}});
+  else if(h.tray&&d.src==='cell'){snapshot();const k=doc.cells[d.i];doc.cells[d.i]=null;toTray(k);sel=null;save()}});
 addEventListener('pointercancel',()=>{if(drag){clearHL();drag=null;$('#ghost').style.display='none'}});
 $('#stage').addEventListener('keydown',e=>{const b=e.target.closest('.cell');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tapCell(+b.dataset.i)}});
 $('#stage').addEventListener('click',e=>{if(e.detail===0){const b=e.target.closest('.cell');if(b)tapCell(+b.dataset.i)}});
 
 $('#trayp').addEventListener('click',e=>{if(noClick||e.target.closest('button[data-k]'))return;
-  if(sel&&sel.from==='cell'&&doc.cells[sel.i]){snapshot();const k=doc.cells[sel.i];doc.cells[sel.i]=null;(doc.removed=doc.removed||[]).push(k);sel=null;save()}});
+  if(sel&&sel.from==='cell'&&doc.cells[sel.i]){snapshot();const k=doc.cells[sel.i];doc.cells[sel.i]=null;toTray(k);sel=null;save()}});
 $('#tray').addEventListener('click',e=>{if(noClick)return;const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
-  if(e.target.closest('[data-del]')){snapshot();pull(k);(doc.deleted=doc.deleted||[]).push(k);sel=null;save();return}
+  if(e.target.closest('[data-del]')){snapshot();delTray(k);sel=null;save();return}
   if(sel&&sel.from==='cell'&&doc.cells[sel.i]==null){const i=sel.i;sel={from:'tray',k};moveTo(i);return}
   sel=sel&&sel.from==='tray'&&sel.k===k?null:{from:'tray',k};render()});
 $('#sel').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;
   if(a==='clear'){sel=null;render()}
   if(a==='plan'){snapshot();const k=doc.cells[sel.i];doc.planned=isPlan(k)?doc.planned.filter(x=>x!==k):[...(doc.planned||[]),k];save()}
-  if(a==='del'&&sel.from==='tray'){snapshot();pull(sel.k);(doc.deleted=doc.deleted||[]).push(sel.k);sel=null;save()}
-  if(a==='remove'){snapshot();const k=doc.cells[sel.i];doc.cells[sel.i]=null;(doc.removed=doc.removed||[]).push(k);sel=null;save()}
+  if(a==='del'&&sel.from==='tray'){snapshot();delTray(sel.k);sel=null;save()}
+  if(a==='remove'){snapshot();const k=doc.cells[sel.i];doc.cells[sel.i]=null;toTray(k);sel=null;save()}
   if(a==='replace'||a==='add'){pickFor=sel.i;openPick()}});
-$('#undo').onclick=()=>{const h=hist.pop();if(!h)return;Object.assign(doc,JSON.parse(h));sel=null;save()};
+$('#undo').onclick=()=>{const h=hist.pop();if(!h)return;const o=JSON.parse(h);TR=o.TR||TR;delete o.TR;Object.assign(doc,o);sel=null;save()};
 
 // picker
 let pickFor=null;
@@ -235,6 +237,7 @@ async function boot(){
   $('#month').innerHTML=months.map(m=>{const [y,mm]=m.split('-');return `<option value="${esc(m)}">${MN[+mm-1].slice(0,3)} ${esc(y)}</option>`}).join('');
   $('#month').value=months[months.length-1];
   $('#month').onchange=()=>loadMonth($('#month').value);
+  try{TR=(await ghGet('tray.json'))||[]}catch(_){}
   await loadMonth($('#month').value);loadReqs();if(!KEY)st('View only: tap ⚙︎ to add your saving key.')}
 $('#keyb').onclick=()=>{$('#key').value=KEY;$('#keyd').showModal()};$('#kclose').onclick=()=>$('#keyd').close();
 $('#keyf').addEventListener('submit',e=>{e.preventDefault();KEY=$('#key').value.trim();try{localStorage.setItem('mc-key',KEY)}catch(_){}$('#keyd').close();st(KEY?'Key saved.':'Key removed.')});
