@@ -142,7 +142,7 @@ function tapCell(i){
   sel=sel&&sel.from==='cell'&&sel.i===i?null:{from:'cell',i};render()}
 
 // pointer drag (mouse + touch)
-let drag=null;
+let drag=null,lastTap={i:-1,t:0};
 $('#stage').addEventListener('pointerdown',e=>{const b=e.target.closest('.cell');if(!b||e.button>0)return;
   const i=+b.dataset.i;drag={i,x:e.clientX,y:e.clientY,on:false,id:e.pointerId,b};});
 addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
@@ -153,7 +153,9 @@ addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;
   const t=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList?.contains('cell'));if(t&&t!==drag.b)t.classList.add('over')},{passive:false});
 addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;
   $('#ghost').style.display='none';document.querySelectorAll('.cell.over,.cell.ghosted').forEach(c=>c.classList.remove('over','ghosted'));
-  if(!d.on){tapCell(d.i);return}
+  if(!d.on){const now=Date.now(),k=doc.cells[d.i];
+    if(k&&lastTap.i===d.i&&now-lastTap.t<350){lastTap={i:-1,t:0};snapshot();doc.planned=isPlan(k)?doc.planned.filter(x=>x!==k):[...(doc.planned||[]),k];sel=null;save();return}
+    lastTap={i:d.i,t:now};tapCell(d.i);return}
   const t=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList?.contains('cell'));
   if(t&&+t.dataset.i!==d.i){sel={from:'cell',i:d.i};moveTo(+t.dataset.i)}});
 addEventListener('pointercancel',()=>{if(drag){drag.b.classList.remove('ghosted');drag=null;$('#ghost').style.display='none'}});
