@@ -220,5 +220,23 @@
   "year": "2007",
   "poster": "posters/enchanted.jpg",
   "new": false
+ },
+ "children-of-blood-and-bone": {
+  "title": "Children of Blood and Bone",
+  "year": "2026",
+  "poster": "posters/children-of-blood-and-bone.jpg",
+  "new": false
+ },
+ "tangles": {
+  "title": "Tangles",
+  "year": "2026",
+  "poster": "posters/tangles.jpg",
+  "new": false
+ },
+ "the-take-2027": {
+  "title": "The Take",
+  "year": "2027",
+  "poster": "posters/the-take-2027.jpg",
+  "new": false
  }
 }
