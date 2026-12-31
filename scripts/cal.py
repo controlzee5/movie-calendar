@@ -57,6 +57,15 @@ for s in opt('--old'): films[s]['new']=False
 json.dump(films,open(FJ,'w'),indent=1)
 # layout
 L=json.load(open(layout_in)) if layout_in else {}
+# a film still faded (planned) on last month's calendar gets filled in there, never moved to this month
+y,mo=map(int,month.split('-')); pm=f'{y-1}-12' if mo==1 else f'{y}-{mo-1:02d}'
+PJ=f'{site}/months/{pm}.json'
+if os.path.exists(PJ):
+    P=json.load(open(PJ)); here=set(c for c in (L.get('cells') or []) if c); hit=False
+    for k,d in list(entries):
+        if k in P.get('planned',[]) and k in P.get('cells',[]) and k not in here:
+            P['planned'].remove(k); P.setdefault('watched',{})[k]=d; entries.remove((k,d)); hit=True; print('filled in on',pm,k)
+    if hit: json.dump(P,open(PJ,'w'),indent=1)
 cells=L.get('cells') or [None]*35; tray=L.get('tray',[]); removed=L.get('removed',[])
 keys=[k for k,_ in entries]; planned=[p for p in L.get('planned',[]) if p not in keys]  # logged planned films turn full opacity in place
 deleted=L.get('deleted',[])
