@@ -238,5 +238,17 @@
   "year": "2027",
   "poster": "posters/the-take-2027.jpg",
   "new": false
+ },
+ "blade-runner": {
+  "title": "Blade Runner",
+  "year": "1982",
+  "poster": "posters/blade-runner.jpg",
+  "new": false
+ },
+ "enemy-2013": {
+  "title": "Enemy",
+  "year": "2013",
+  "poster": "posters/enemy-2013.jpg",
+  "new": false
  }
 }

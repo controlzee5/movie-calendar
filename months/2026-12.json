@@ -53,7 +53,7 @@
   "the-debut-2026",
   "rise-of-the-guardians",
   "enchanted",
-  null,
+  "blade-runner",
   "blade-runner-2049",
   null,
   "the-lighthouse-2019",
@@ -85,7 +85,6 @@
   "suspiria-2018",
   "the-lighthouse-2019",
   "blade-runner-2049",
-  "the-debut-2026",
   "werwulf"
  ],
  "watched": {
@@ -105,7 +104,7 @@
   "while-you-were-sleeping": "2026-12-12",
   "chef": "2026-12-16",
   "dune-part-two": "2026-12-18",
-  "dune-part-three": "2026-12-18",
+  "dune-part-three": "2026-12-19",
   "dune-part-three~2": "2026-12-19",
   "ray-gunn": "2026-12-21",
   "la-bola-negra": "2026-12-23",
@@ -113,6 +112,8 @@
   "avengers-doomsday": "2026-12-26",
   "kramer-vs-kramer": "2026-12-27",
   "rise-of-the-guardians": "2026-12-28",
-  "enchanted": "2026-12-29"
+  "enchanted": "2026-12-29",
+  "blade-runner": "2026-12-30",
+  "the-debut-2026": "2026-12-30"
  }
 }
