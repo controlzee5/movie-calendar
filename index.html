@@ -84,6 +84,12 @@ const shas={};
 const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(t.replace(/\n/g,''))));
 async function ghGet(path){const r=await fetch(API+path+'?t='+Date.now(),{headers:{Accept:'application/vnd.github+json',...(KEY?{Authorization:'Bearer '+KEY}:{})},cache:'no-store'});
   if(r.status===404)return null;if(!r.ok)throw new Error('GitHub '+r.status);const j=await r.json();shas[path]=j.sha;return JSON.parse(b64d(j.content))}
+let TR0=[];
+async function saveTray(tr){if(JSON.stringify(tr)===JSON.stringify(TR0))return;
+  let r=[];try{r=(await ghGet('tray.json'))||[]}catch(_){}  // merge with what the daily run added meanwhile
+  const gone=TR0.filter(k=>!tr.includes(k)),add=tr.filter(k=>!TR0.includes(k));
+  const out=[...tr.filter(k=>!gone.includes(k)),...r.filter(k=>!tr.includes(k)&&!gone.includes(k))];add.forEach(k=>out.includes(k)||out.push(k));
+  await ghPut('tray.json',out,'Edit tray');TR0=[...out];if(JSON.stringify(TR)===JSON.stringify(tr)){TR=[...out];render()}}
 async function ghPut(path,obj,msg){if(!KEY)throw new Error('add your saving key (⚙︎) to save');
   const body={message:msg,content:b64e(JSON.stringify(obj,null,1)+'\n')};if(shas[path])body.sha=shas[path];
   const r=await fetch(API+path,{method:'PUT',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+KEY},body:JSON.stringify(body)});
@@ -131,7 +137,7 @@ let saving=Promise.resolve();
 let tmr=null;
 function save(){render();st(KEY?'Saving…':'Not saved: add your saving key (⚙︎).');if(!KEY)return;clearTimeout(tmr);
   tmr=setTimeout(()=>{const d=JSON.parse(JSON.stringify(doc)),m=mkey;
-    const tr=[...TR];saving=saving.then(()=>ghPut('months/'+m+'.json',d,'Edit '+m)).then(()=>ghPut('tray.json',tr,'Edit tray')).then(()=>st('Saved.'),e=>st('Could not save: '+(e.message||e)))},1200)}
+    const tr=[...TR];saving=saving.then(()=>ghPut('months/'+m+'.json',d,'Edit '+m)).then(()=>saveTray(tr)).then(()=>st('Saved.'),e=>st('Could not save: '+(e.message||e)))},1200)}
 function pull(k){TR=TR.filter(x=>x!==k);doc.tray=(doc.tray||[]).filter(x=>x!==k);doc.removed=(doc.removed||[]).filter(x=>x!==k)}
 function toTray(k){(doc.removed=doc.removed||[]).includes(k)||doc.removed.push(k);TR.includes(k)||TR.push(k)}
 function delTray(k){TR=TR.filter(x=>x!==k)}
@@ -245,7 +251,7 @@ async function boot(){
   for(const [id,d] of [['#prevm',-1],['#nextm',1]]){const b=$(id);b.onclick=e=>{e.stopPropagation();step(d)};b.onpointerdown=e=>e.stopPropagation()}
   $('#month').addEventListener('change',arrows);arrows();
   {const oc=$('#month').onchange;$('#month').onchange=()=>{oc();arrows()}}
-  try{TR=(await ghGet('tray.json'))||[]}catch(_){}
+  try{TR=(await ghGet('tray.json'))||[];TR0=[...TR]}catch(_){}
   await loadMonth($('#month').value);loadReqs();if(!KEY)st('View only: tap ⚙︎ to add your saving key.')}
 $('#keyb').onclick=()=>{$('#key').value=KEY;$('#keyd').showModal()};$('#kclose').onclick=()=>$('#keyd').close();
 $('#keyf').addEventListener('submit',e=>{e.preventDefault();KEY=$('#key').value.trim();try{localStorage.setItem('mc-key',KEY)}catch(_){}$('#keyd').close();st(KEY?'Key saved.':'Key removed.')});
