@@ -250,5 +250,17 @@
   "year": "2013",
   "poster": "posters/enemy-2013.jpg",
   "new": false
+ },
+ "prisoners": {
+  "title": "Prisoners",
+  "year": "2013",
+  "poster": "posters/prisoners.jpg",
+  "new": false
+ },
+ "enemy": {
+  "title": "Enemy",
+  "year": "2013",
+  "poster": "posters/enemy.jpg",
+  "new": false
  }
 }
