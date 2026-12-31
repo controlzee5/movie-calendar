@@ -1,7 +1,7 @@
 name: Daily calendar update
 on:
   schedule:
-    - cron: '17 12 * * *'   # about 7:17am New York (winter), 8:17am summer
+    - cron: '17 11 * * *'   # about 7:17am New York (winter), 8:17am summer
   workflow_dispatch:
 permissions:
   contents: write
