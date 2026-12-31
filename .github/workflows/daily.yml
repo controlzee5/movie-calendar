@@ -1,7 +1,7 @@
 name: Daily calendar update
 on:
   schedule:
-    - cron: '17 11 * * *'   # about 7:17am New York (winter), 8:17am summer
+    - cron: '17 11 * * *'   # 6:17am New York (winter); GitHub usually starts it 45-60 min late
   workflow_dispatch:
 permissions:
   contents: write
