@@ -56,7 +56,7 @@
   "enchanted",
   null,
   null,
-  "mr-irrelevant",
+  null,
   "the-debut-2026"
  ],
  "tray": [
@@ -68,7 +68,8 @@
   "artificial-2026",
   "suspiria-2018",
   "werwulf",
-  "the-lighthouse-2019"
+  "the-lighthouse-2019",
+  "mr-irrelevant"
  ],
  "deleted": [
   "suspiria",
