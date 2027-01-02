@@ -23,7 +23,7 @@
  "offset": 5,
  "days": 31,
  "cells": [
-  null,
+  "a-knights-tale",
   null,
   null,
   null,
@@ -71,5 +71,7 @@
   "the-lighthouse-2019",
   "werwulf"
  ],
- "watched": {}
+ "watched": {
+  "a-knights-tale": "2027-01-01"
+ }
 }

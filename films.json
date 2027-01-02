@@ -262,5 +262,11 @@
   "year": "2013",
   "poster": "posters/enemy.jpg",
   "new": false
+ },
+ "a-knights-tale": {
+  "title": "A Knight's Tale",
+  "year": "2001",
+  "poster": "posters/a-knights-tale.jpg",
+  "new": false
  }
 }
